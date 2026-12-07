@@ -1,0 +1,43 @@
+@baseUrl = http://localhost:3000
+
+### 1. [Funcional] Divisão válida (Esperado: 200 OK, resultado = 5)
+GET {{baseUrl}}/calculadora?operacao=divisao&a=10&b=2
+
+### 2. [Funcional / Negativo] Divisão por zero (Esperado: 400 Bad Request)
+GET {{baseUrl}}/calculadora?operacao=divisao&a=10&b=0
+
+### 3. [Funcional] Multiplicação válida (Esperado: 200 OK, resultado = 42)
+GET {{baseUrl}}/calculadora?operacao=multiplicacao&a=6&b=7
+
+### 4. [Funcional] Criar usuário válido (Esperado: 201 Created)
+POST {{baseUrl}}/usuario
+Content-Type: application/json
+
+{
+  "nome": "Frederico Augusto",
+  "email": "frederico@exemplo.com"
+}
+
+### 5. [Exploratório] Enviar JSON malformado (Esperado: 400 Bad Request)
+POST {{baseUrl}}/usuario
+Content-Type: application/json
+
+{ "nome": "Frederico", email_sem_aspas: true }
+
+### 6. [Exploratório] Tentar DELETE não permitido em /produtos (Esperado: 405 Method Not Allowed)
+DELETE {{baseUrl}}/produtos
+
+### 7. [Regressão] Listar todos os produtos (Esperado: 200 OK, total = 4)
+GET {{baseUrl}}/produtos
+
+### 8. [Regressão] Filtrar categoria vestuario (Esperado: 200 OK, total = 2)
+GET {{baseUrl}}/produtos?categoria=vestuario
+
+### 9. [Não-Funcional] Verificar saúde e tempo de resposta (Esperado: 200 OK)
+GET {{baseUrl}}/status
+
+### 10. [Latência] Simular atraso de 5 segundos (Esperado: 200 OK em ~5000ms)
+GET {{baseUrl}}/lento?segundos=5
+
+### 11. [Negativo] Rota inexistente (Esperado: 404 Not Found)
+GET {{baseUrl}}/rota-que-nao-existe
