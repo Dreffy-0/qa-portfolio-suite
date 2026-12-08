@@ -14,8 +14,8 @@ test.describe("Portfólio Pessoal — Testes E2E", () => {
     const cards = page.locator("#projects-grid .project-card");
 
     await expect(btnTodos).toHaveClass(/is-active/);
-    await expect(cards).toHaveCount(6);
-    await expect(page.getByRole("link", { name: /Ver demo/i })).toHaveCount(1);
+    await expect(cards).toHaveCount(7);
+    await expect(page.getByRole("link", { name: /Ver demo/i })).toHaveCount(2);
   });
 
   test("CT-02: Deve filtrar corretamente pela categoria 'Dados & SQL'", async ({
@@ -46,7 +46,7 @@ test.describe("Portfólio Pessoal — Testes E2E", () => {
 
     const cards = page.locator("#projects-grid .project-card");
     await expect(btnQA).toHaveClass(/is-active/);
-    await expect(cards).toHaveCount(1);
+    await expect(cards).toHaveCount(2);
     await expect(
       page.getByRole("heading", { name: /Testes Unitários & CI\/CD/i }),
     ).toBeVisible();
